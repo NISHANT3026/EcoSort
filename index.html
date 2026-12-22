@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9fbf9">
+  <meta name="referrer" content="no-referrer">
+  <title>EcoSort · E-waste recycling assistant</title>
+  <link rel="icon" href="app/assets/mark.svg">
+  <link rel="stylesheet" href="app/style.css">
+  <script defer src="app/icons.js"></script>
+  <script defer src="app/centres.js"></script>
+  <script defer src="app/guide.js"></script>
+  <script defer src="app/recognition.js"></script>
+  <script defer src="app/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header">
+    <div class="shell top">
+      <button class="logo" data-go="scan" aria-label="EcoSort home">
+        <img src="app/assets/mark.svg" alt="">Eco<span>Sort</span>
+      </button>
+      <nav aria-label="Main navigation">
+        <button data-go="scan" aria-current="page"><i data-icon="scan"></i>Scan item</button>
+        <button data-go="guide"><i data-icon="book"></i>Disposal guide</button>
+        <button data-go="centres"><i data-icon="pin"></i>Find centres</button>
+      </nav>
+      <button class="location" data-action="location"><i data-icon="pin"></i><span id="city">New Delhi</span><i data-icon="chevron"></i></button>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <noscript>This app needs JavaScript. Please open the extracted folder’s index.html in Chrome or Edge with JavaScript enabled.</noscript>
+  </main>
+  <footer class="shell">
+    <div class="footer-line">
+      <span><i data-icon="leaf"></i> EcoSort <span class="muted">E-waste recycling assistant</span></span>
+      <div><button data-action="safety">Battery safety</button><button data-action="sources">Sources &amp; privacy</button></div>
+    </div>
+  </footer>
+  <input id="upload" type="file" hidden accept="image/png,image/webp,image/jpeg">
+  <input id="capture" type="file" hidden capture="environment" accept="image/*">
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <div class="drag-layer" hidden><i data-icon="upload"></i>Drop your photo to scan</div>
+  <div id="announce" class="sr" role="status" aria-live="polite"></div>
+</body>
+</html>
