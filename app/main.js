@@ -287,7 +287,7 @@ async function demo(id){
     const c=document.createElement('canvas'); c.width=c.height=512;
     c.getContext('2d').drawImage(img,(tile%3)*512,Math.floor(tile/3)*512,512,512,0,0,512,512);
     c.toBlob(file=>{if(current.isConnected&&modal.open)scan(file,true)},'image/jpeg',0.96);
-  }catch{popup('Sample unavailable','<p>Extract the whole project folder before opening the app.</p>')}
+  }catch{popup('Sample unavailable','<p>Please refresh to try the sample again.</p>')}
 }
 function screenMessage(heading,message,preview=''){
   render(`${back('Back to scanner')}<section class="panel review">
@@ -308,12 +308,12 @@ async function scan(file,sample=false){
   if(data.warning)return screenMessage('Retake your photo',data.warning,data.preview);
   state.photo=data.preview;
   $('.pending h2').textContent='Identifying your item…';
-  $('.pending p').textContent='The first scan loads the local AI model. This may take a few seconds.';
+  $('.pending p').textContent='The first scan downloads about 133 MB. Keep this page open.';
   let prediction;
   try{ prediction=await Vision.classify(data.input); }
   catch(e){
     console.warn('Local scanner:',String(e));
-    if(current===state.scanId)screenMessage('Scanner unavailable','Open the extracted project in a recent version of Chrome or Edge with enough free memory, or choose a device manually.',state.photo);
+    if(current===state.scanId)screenMessage('Scanner unavailable','Check your connection, close any unused tabs and try again. You can also select a device manually.',state.photo);
     return;
   }
   if(current!==state.scanId)return;
